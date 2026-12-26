@@ -36,8 +36,8 @@ jobs:
     outputs:
       coverage: ${{ steps.coverage.outputs.percent }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -60,7 +60,7 @@ jobs:
           percent=$(python -c "import json; print(round(json.load(open('coverage.json'))['totals']['percent_covered']))")
           echo "percent=$percent" >> "$GITHUB_OUTPUT"
           echo "### Backend coverage: ${percent}% (branch coverage)" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: backend/coverage.xml
@@ -72,8 +72,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -109,13 +109,13 @@ jobs:
       # A throwaway account in a throwaway database that only exists for this job.
       E2E_PASSWORD: e2e-operator-password
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
           cache-dependency-path: backend/pyproject.toml
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -139,7 +139,7 @@ jobs:
         run: npx playwright test
       - name: Upload report and backend log
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: |
@@ -151,7 +151,7 @@ jobs:
     name: Quick start (fresh clone, docker compose up)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: docker compose up (no .env, no setup, exactly as in the README)
         run: docker compose up -d --build --wait --wait-timeout 300
       - name: The app loads and every demo user can sign in through the frontend
@@ -181,7 +181,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Write badge JSON to the badges branch
         env:
           PERCENT: ${{ needs.backend.outputs.coverage }}
